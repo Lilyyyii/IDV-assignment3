@@ -1,1042 +1,713 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Racing Website Interactive Features</title>
+<meta charset="UTF-8">
+<title>SVG Collection</title>
 <style>
-  body {
-    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    background: #0d0d0d;
-    color: #f1f1f1;
-    margin: 0;
-    padding: 0;
-    line-height: 1.7;
-  }
+/* 整体页面布局 */
+body{
+  margin:0;
+  background:#ffffff;
+  font-family:"Segoe UI","微软雅黑",Arial,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px 0 80px;
+}
+h2{
+  margin:40px 0 20px;
+  font-size:26px;
+  color:#ff7a21;
+}
+section{
+  width:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
 
-  header {
-    text-align: center;
-    background: linear-gradient(135deg, #e53935, #b71c1c);
-    color: white;
-    padding: 70px 20px;
-    animation: fadeIn 1s ease-in;
-  }
+/* ==================== SVG 1 ==================== */
+.svg1-block{
+  background:#f5f5f5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:40px;
+  font-size:17px;
+}
+.svg1-block svg{
+  width:500px;
+  margin-bottom:50px;
+}
+.svg1-block .border-grow{
+  stroke-dasharray:600;
+  stroke-dashoffset:600;
+  animation:svg1-draw 2.5s ease forwards;
+}
+@keyframes svg1-draw{
+  from{stroke-dashoffset:600;}
+  to{stroke-dashoffset:0;}
+}
+.svg1-block .ac-line{
+  stroke-dasharray:6 6;
+  animation:svg1-dashAC 2.5s linear infinite;
+}
+@keyframes svg1-dashAC{
+  0%{stroke-dashoffset:0;}
+  100%{stroke-dashoffset:-60;}
+}
+.svg1-block .bd-line{
+  stroke-dasharray:6 6;
+  animation:svg1-dashBD 2s linear infinite;
+}
+@keyframes svg1-dashBD{
+  0%{stroke-dashoffset:0;}
+  100%{stroke-dashoffset:40;}
+}
+.svg1-block details summary{
+  list-style:none;
+}
+.svg1-block summary{
+  display:inline-block;
+  background:#ff7a21;
+  color:white;
+  padding:12px 20px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+  font-size:17px;
+  user-select:none;
+  transition:0.2s;
+}
+.svg1-block summary:hover{
+  background:#ff9a4c;
+}
+.svg1-block summary::-webkit-details-marker{
+  display:none;
+}
 
-  header h1 {
-    font-size: 2.5em;
-    margin: 0;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-  }
+/* ==================== SVG 2 ==================== */
+.svg2-block{
+  font-family:Arial,sans-serif;
+  padding:40px;
+}
+.svg2-block .board{
+  width:673px;
+  height:631px;
+  border:3px solid black;
+  background-image:
+    linear-gradient(to right,#e5e5e5 1px,transparent 1px),
+    linear-gradient(to bottom,#e5e5e5 1px,transparent 1px);
+  background-size:20px 20px;
+  margin-bottom:20px;
+}
+.svg2-block .board svg{
+  width:100%;
+  height:100%;
+}
+.svg2-block .cover{
+  stroke:rgba(125,180,255,0.45);
+  stroke-width:28;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.svg2-block .flow{
+  stroke:black;
+  stroke-width:2;
+  stroke-dasharray:7 9;
+  fill:none;
+  marker-mid:url(#arrowHead);
+  animation:dashMove 2.4s linear infinite;
+}
+@keyframes dashMove{
+  from{stroke-dashoffset:0;}
+  to{stroke-dashoffset:-200;}
+}
+.svg2-block .runner{
+  width:50px;
+  height:50px;
+  fill:orange;
+  stroke:#b06000;
+  stroke-width:2.5;
+}
+.svg2-block #svg2-btn{
+  background:#ff8800;
+  color:white;
+  border:none;
+  padding:14px 26px;
+  font-size:18px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-top:25px;
+}
+.svg2-block #svg2-panel{
+  margin-top:10px;
+  padding:16px;
+  border-left:5px solid #ff8800;
+  background:#fff7ef;
+  display:none;
+  line-height:1.7;
+}
 
-  header p {
-    font-size: 1.1em;
-    margin-top: 12px;
-    color: #fdd;
-  }
+/* ==================== SVG 3 ==================== */
+.svg3-block{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:30px;
+}
+#arm_write{
+  animation:writeMove 0.8s ease-in-out infinite;
+  transform-origin:345px 295px;
+}
+@keyframes writeMove{
+  0%{transform:rotate(0deg);}
+  50%{transform:rotate(-14deg);}
+  100%{transform:rotate(0deg);}
+}
+.svg3-block button{
+  background:#ff7a00;
+  color:white;
+  font-size:18px;
+  padding:12px 26px;
+  border:none;
+  border-radius:8px;
+  margin-top:35px;
+  cursor:pointer;
+}
+.svg3-block button:hover{
+  background:#ff8f2a;
+}
+#svg3-steps{
+  width:480px;
+  border:2px dashed #ff7a00;
+  border-radius:10px;
+  padding:16px;
+  margin-top:18px;
+  display:none;
+  line-height:1.55;
+}
 
-  main {
-    max-width: 1100px;
-    margin: 40px auto;
-    padding: 0 20px;
-  }
+/* ==================== SVG 4 ==================== */
+.svg4-block{
+  background:#f5f5f5;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding-top:40px;
+}
+.svg4-block svg{
+  background:white;
+  margin-bottom:40px;
+}
+.svg4-block path{
+  stroke-width:3;
+  fill:none;
+  stroke-dasharray:900;
+  stroke-dashoffset:900;
+  animation:draw4 4s ease forwards;
+}
+@keyframes draw4{
+  to{stroke-dashoffset:0;}
+}
+.svg4-block .shade{
+  opacity:0;
+  animation:fadein4 3s ease 1.5s forwards;
+}
+@keyframes fadein4{
+  to{opacity:.55;}
+}
+.svg4-block .vline{
+  stroke-dasharray:12 6;
+  stroke-dashoffset:400;
+  animation:dashIn4 3s ease forwards;
+}
+@keyframes dashIn4{
+  to{stroke-dashoffset:0;}
+}
+.svg4-block .btn{
+  background:#ff7a00;
+  color:white;
+  padding:12px 22px;
+  font-size:16px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:bold;
+}
+#svg4-logBox{
+  width:600px;
+  border:2px solid #ff7a00;
+  padding:18px;
+  margin-top:20px;
+  border-radius:8px;
+  background:white;
+  display:none;
+}
 
-  section {
-    background: #1a1a1a;
-    border-left: 5px solid #e53935;
-    border-radius: 12px;
-    padding: 22px;
-    margin-bottom: 26px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-  }
-
-  section:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 4px 18px rgba(0,0,0,0.6);
-  }
-
-  h2 {
-    color: #ff5252;
-    margin-top: 0;
-  }
-
-  p {
-    color: #ddd;
-    text-indent: 2em;
-    margin: 10px 0;
-  }
-
-  p:first-of-type {
-    text-indent: 0;
-  }
-
-  footer {
-    text-align: center;
-    padding: 30px;
-    color: #aaa;
-    font-size: 0.9em;
-    border-top: 1px solid #333;
-    background: #111;
-  }
-
-  /* 图表容器样式 */
-  .chart-container {
-    width: 100%;
-    margin: 30px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .chart-title {
-    color: #ff5252;
-    margin-bottom: 15px;
-    text-align: center;
-  }
-  
-  .chart-description {
-    color: #aaa;
-    margin-bottom: 20px;
-    text-align: center;
-    max-width: 600px;
-  }
-  
-  .chart-wrapper {
-    width: 100%;
-    max-width: 800px;
-    background: #222;
-    border-radius: 8px;
-    padding: 20px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-  }
-  
-  .controls {
-    display: flex;
-    justify-content: center;
-    gap: 10px;
-    margin-top: 15px;
-    flex-wrap: wrap;
-  }
-  
-  .control-btn {
-    background: #e53935;
-    color: white;
-    border: none;
-    padding: 8px 15px;
-    border-radius: 4px;
-    cursor: pointer;
-    transition: background 0.3s;
-  }
-  
-  .control-btn:hover {
-    background: #ff5252;
-  }
-  
-  .slider-container {
-    width: 100%;
-    margin-top: 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .slider-label {
-    margin-bottom: 8px;
-    color: #ddd;
-  }
-  
-  .slider {
-    width: 80%;
-    max-width: 400px;
-  }
-  
-  /* SVG样式 */
-  .chart-svg {
-    width: 100%;
-    height: 300px;
-    background: #1a1a1a;
-    border-radius: 6px;
-  }
-  
-  .axis {
-    stroke: #666;
-    stroke-width: 1;
-  }
-  
-  .axis-label {
-    fill: #ddd;
-    font-size: 12px;
-  }
-  
-  .grid-line {
-    stroke: #333;
-    stroke-width: 1;
-    stroke-dasharray: 3,3;
-  }
-  
-  .data-point {
-    transition: all 0.3s;
-    cursor: pointer;
-  }
-  
-  .data-point:hover {
-    filter: brightness(1.2);
-    transform: scale(1.1);
-  }
-  
-  .tooltip {
-    position: absolute;
-    background: rgba(0, 0, 0, 0.8);
-    color: white;
-    padding: 8px 12px;
-    border-radius: 4px;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.3s;
-    font-size: 14px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
-  }
-
-  @keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  @media (max-width: 600px) {
-    header h1 { font-size: 1.8em; }
-    main { padding: 0 15px; }
-    section { padding: 15px; }
-    .controls {
-      flex-direction: column;
-      align-items: center;
-    }
-    .control-btn {
-      width: 80%;
-    }
-  }
+/* ==================== SVG 5 ==================== */
+.svg5-block{
+  font-family:"Segoe UI",Arial;
+  background:#f5f5f5;
+  padding:40px;
+  text-align:center;
+}
+.svg5-block svg{
+  width:880px;
+  height:620px;
+  user-select:none;
+}
+.svg5-block .btn{
+  display:inline-block;
+  padding:16px 42px;
+  margin-top:40px;
+  background:#ff7b22;
+  color:white;
+  font-size:22px;
+  font-weight:600;
+  border-radius:12px;
+  cursor:pointer;
+  border:none;
+}
+.svg5-block .btn:hover{
+  background:#ff5b00;
+}
+#svg5-steps{
+  width:700px;
+  margin:30px auto 0;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:14px;
+  padding:28px;
+  font-size:19px;
+  display:none;
+  line-height:1.7;
+}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>Racing Analytics Dashboard</h1>
-  <p>Interactive charts and data visualization for motorsport enthusiasts.</p>
-</header>
+<!-- ============ SVG 1 ============ -->
+<section id="svg1">
+  <h2>SVG 1</h2>
+  <div class="svg1-block">
+    <svg viewBox="0 0 220 300">
 
-<main>
-  <section>
-    <p>This dashboard presents five interactive SVG charts that visualize key racing statistics and performance metrics. Each chart offers unique interaction capabilities to explore the data in depth.</p>
-  </section>
+        <circle cx="50" cy="40" r="4" fill="red"/>
+        <text x="50" y="30" font-size="14">A</text>
 
-  <!-- 图表1：赛车速度对比 -->
-  <section>
-    <h2>Car Speed Comparison</h2>
-    <p>This chart compares the top speeds achieved by different racing teams during the season. Hover over the bars to see exact values, and use the filter to focus on specific teams.</p>
-    
-    <div class="chart-container">
-      <div class="chart-wrapper">
-        <svg class="chart-svg" id="speed-chart"></svg>
-      </div>
-      <div class="controls">
-        <button class="control-btn" id="reset-speed">Reset View</button>
-        <button class="control-btn" id="sort-speed">Sort by Speed</button>
-      </div>
+        <circle cx="50" cy="180" r="4" fill="black"/>
+        <text x="40" y="190" font-size="14">B</text>
+
+        <circle cx="150" cy="250" r="4" fill="teal"/>
+        <text x="150" y="265" font-size="14">C</text>
+
+        <circle cx="150" cy="110" r="4" fill="black"/>
+        <text x="155" y="110" font-size="14">D</text>
+
+        <path d="M50 40 L150 110 L150 250 L50 180 Z"
+              fill="none" stroke="black" stroke-width="5"
+              class="border-grow"/>
+
+        <line x1="50" y1="40" x2="150" y2="250"
+              stroke="dodgerblue" stroke-width="4" class="ac-line"/>
+
+        <line x1="50" y1="180" x2="150" y2="110"
+              stroke="black" stroke-width="4" class="bd-line"/>
+
+        <polygon points="140,105 150,110 140,115" fill="black"/>
+    </svg>
+
+    <details>
+      <summary>📌 Click to view how I instructed ChatGPT to build this animation</summary>
+      <br>
+      1️⃣ I first asked: “Make this picture move using HTML.”<br>
+      2️⃣ Then I required: “The shape must be a parallelogram.”<br>
+      3️⃣ I added: “The border must flow from point A to point D.”<br>
+      4️⃣ I refined it: “No looping dashed lines, it must grow from A.”<br>
+      5️⃣ I updated the request: “Make the internal dashed lines flow with arrows.”<br>
+      6️⃣ I emphasized: “Do NOT change my code structure.”<br>
+      7️⃣ I asked: “Repeat the final version of the code.”<br>
+      8️⃣ Finally I said: “Write the whole command process into HTML and fold it.”<br>
+    </details>
+  </div>
+</section>
+
+<!-- ============ SVG 2 ============ -->
+<section id="svg2">
+  <h2>SVG 2</h2>
+  <div class="svg2-block">
+
+    <div class="board">
+    <svg viewBox="0 0 673 631"
+         xmlns="http://www.w3.org/2000/svg"
+         xmlns:xlink="http://www.w3.org/1999/xlink">
+
+      <defs>
+        <marker id="arrowHead" markerWidth="8" markerHeight="8"
+                refX="2" refY="3.5" orient="auto">
+          <path d="M0,0 L0,7 L7,3.5 Z" />
+        </marker>
+      </defs>
+
+      <!-- ⭐ EXTENDED S-PATH -->
+      <path id="racePath" class="cover"
+            d="
+              M345 96
+              C 385 115 420 135 455 170
+              C 425 210 390 245 355 285
+              C 390 320 430 350 470 380
+              C 430 410 380 440 330 470
+              C 375 500 430 518 490 535
+              C 530 550 575 560 620 570
+            " />
+
+      <path class="flow"
+            d="
+              M345 96
+              C 385 115 420 135 455 170
+              C 425 210 390 245 355 285
+              C 390 320 430 350 470 380
+              C 430 410 380 440 330 470
+              C 375 500 430 518 490 535
+              C 530 550 575 560 620 570
+            " />
+
+      <!-- ⭐ ORANGE MOVING BLOCK -->
+      <rect class="runner" x="-25" y="-25">
+        <animateMotion
+            dur="8.5s"
+            repeatCount="indefinite"
+            rotate="auto"
+            keyTimes="0;0.20;0.40;0.60;0.80;1"
+            keyPoints="0;0.18;0.45;0.65;0.85;1">
+          <mpath xlink:href="#racePath" />
+        </animateMotion>
+      </rect>
+
+      <!-- 🟦 START -->
+      <rect x="325" y="56" width="50" height="50"
+            fill="#5f9bff" stroke="black"/>
+      <text x="292" y="50" font-size="14">random start</text>
+      <text x="350" y="87" font-size="14">x</text>
+
+      <!-- 🟥 END (RELOCATED) -->
+      <rect x="595" y="545" width="50" height="50"
+            fill="#ff6c6c" stroke="black"/>
+      <text x="615" y="575" font-size="20">x</text>
+
+      <!-- LABEL -->
+      <text x="430" y="520" font-size="20" fill="#5f9bff">covered space</text>
+      <text x="430" y="545" font-size="18" fill="#555">no coverage</text>
+
+    </svg>
     </div>
-  </section>
 
-  <!-- 图表2：赛季表现趋势 -->
-  <section>
-    <h2>Season Performance Trend</h2>
-    <p>Track the performance progression of top drivers throughout the racing season. Click on legend items to toggle visibility of specific drivers.</p>
-    
-    <div class="chart-container">
-      <div class="chart-wrapper">
-        <svg class="chart-svg" id="trend-chart"></svg>
-      </div>
-      <div class="controls">
-        <button class="control-btn" id="show-all">Show All</button>
-        <button class="control-btn" id="hide-all">Hide All</button>
-      </div>
+    <button id="svg2-btn" onclick="toggleSvg2()">CLICK to view SVG TWO</button>
+
+    <div id="svg2-panel">
+      <b>SVG TWO — TRAINING SUMMARY</b><br><br>
+
+      1️⃣ Rebuilt original figure layout in SVG<br>
+      2️⃣ Added a new orange block without altering existing elements<br>
+      3️⃣ Orange block must match blue/red size (50×50)<br>
+      4️⃣ Forced movement strictly along dashed path<br>
+      5️⃣ Converted path to twisted “race track” geometry<br>
+      6️⃣ Introduced speed changes at turning segments<br>
+      7️⃣ Extended track with multiple S-curves<br>
+      8️⃣ Final red block relocated to true path endpoint<br>
+      9️⃣ Looping animation required<br>
+      🔟 Final code must be copy-paste runnable without extra steps
     </div>
-  </section>
 
-  <!-- 图表3：车队预算与成绩 -->
-  <section>
-    <h2>Team Budget vs Performance</h2>
-    <p>Explore the relationship between team budgets and their performance outcomes. Larger bubbles indicate higher championship points.</p>
-    
-    <div class="chart-container">
-      <div class="chart-wrapper">
-        <svg class="chart-svg" id="bubble-chart"></svg>
-      </div>
-      <div class="slider-container">
-        <div class="slider-label">Adjust Bubble Size: <span id="bubble-size-value">5</span></div>
-        <input type="range" min="1" max="10" value="5" class="slider" id="bubble-size">
-      </div>
-    </div>
-  </section>
-
-  <!-- 图表4：赛道难度分析 -->
-  <section>
-    <h2>Track Difficulty Analysis</h2>
-    <p>This radar chart compares the difficulty factors of different racing tracks across multiple dimensions. Use the dropdown to select different tracks.</p>
-    
-    <div class="chart-container">
-      <div class="chart-wrapper">
-        <svg class="chart-svg" id="radar-chart"></svg>
-      </div>
-      <div class="controls">
-        <select class="control-btn" id="track-selector">
-          <option value="monaco">Monaco Circuit</option>
-          <option value="silverstone">Silverstone</option>
-          <option value="spa">Spa-Francorchamps</option>
-          <option value="suzuka">Suzuka</option>
-        </select>
-      </div>
-    </div>
-  </section>
-
-  <!-- 图表5：轮胎策略分析 -->
-  <section>
-    <h2>Tire Strategy Analysis</h2>
-    <p>This pie chart shows the distribution of tire strategies used by teams during the last race. Click on segments to highlight and see detailed information.</p>
-    
-    <div class="chart-container">
-      <div class="chart-wrapper">
-        <svg class="chart-svg" id="pie-chart"></svg>
-      </div>
-      <div class="controls">
-        <button class="control-btn" id="highlight-soft">Highlight Soft</button>
-        <button class="control-btn" id="highlight-medium">Highlight Medium</button>
-        <button class="control-btn" id="highlight-hard">Highlight Hard</button>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <h2>Beyond the Charts</h2>
-    <p>These interactive visualizations transform raw racing data into engaging stories. By exploring the relationships and patterns in this data, fans can develop deeper insights into the sport they love.</p>
-  </section>
-</main>
-
-<footer>
-  <p>© 2025 Racing Analytics Dashboard — Interactive SVG Visualization Project</p>
-</footer>
-
-<!-- 工具提示元素 -->
-<div class="tooltip" id="tooltip"></div>
+  </div>
+</section>
 
 <script>
-// 工具提示功能
-const tooltip = document.getElementById('tooltip');
-
-function showTooltip(content, x, y) {
-  tooltip.innerHTML = content;
-  tooltip.style.left = `${x + 10}px`;
-  tooltip.style.top = `${y - 30}px`;
-  tooltip.style.opacity = 1;
+function toggleSvg2(){
+  let p=document.getElementById("svg2-panel");
+  p.style.display = (p.style.display==="block") ? "none" : "block";
 }
-
-function hideTooltip() {
-  tooltip.style.opacity = 0;
-}
-
-// 图表1：赛车速度对比
-function createSpeedChart() {
-  const svg = document.getElementById('speed-chart');
-  svg.innerHTML = '';
-  
-  const teams = ['Red Bull', 'Mercedes', 'Ferrari', 'McLaren', 'Alpine', 'Aston Martin'];
-  const speeds = [352, 348, 345, 343, 338, 335];
-  const colors = ['#e53935', '#ff9800', '#ffeb3b', '#4caf50', '#2196f3', '#9c27b0'];
-  
-  const margin = { top: 20, right: 30, bottom: 40, left: 60 };
-  const width = svg.clientWidth - margin.left - margin.right;
-  const height = svg.clientHeight - margin.top - margin.bottom;
-  
-  // 创建缩放组
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', `translate(${margin.left}, ${margin.top})`);
-  svg.appendChild(g);
-  
-  // 添加网格线
-  for (let i = 0; i <= 5; i++) {
-    const y = height - (i / 5) * height;
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('class', 'grid-line');
-    line.setAttribute('x1', 0);
-    line.setAttribute('y1', y);
-    line.setAttribute('x2', width);
-    line.setAttribute('y2', y);
-    g.appendChild(line);
-  }
-  
-  // 添加Y轴
-  const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  yAxis.setAttribute('class', 'axis');
-  yAxis.setAttribute('x1', 0);
-  yAxis.setAttribute('y1', 0);
-  yAxis.setAttribute('x2', 0);
-  yAxis.setAttribute('y2', height);
-  g.appendChild(yAxis);
-  
-  // 添加X轴
-  const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  xAxis.setAttribute('class', 'axis');
-  xAxis.setAttribute('x1', 0);
-  xAxis.setAttribute('y1', height);
-  xAxis.setAttribute('x2', width);
-  xAxis.setAttribute('y2', height);
-  g.appendChild(xAxis);
-  
-  // 添加Y轴标签
-  for (let i = 0; i <= 5; i++) {
-    const value = 330 + i * 5;
-    const y = height - (i / 5) * height;
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', -10);
-    text.setAttribute('y', y + 4);
-    text.setAttribute('text-anchor', 'end');
-    text.textContent = value + ' km/h';
-    g.appendChild(text);
-  }
-  
-  // 添加数据条
-  const barWidth = width / teams.length * 0.7;
-  
-  teams.forEach((team, i) => {
-    const barHeight = ((speeds[i] - 330) / 20) * height;
-    const x = (i / teams.length) * width + (width / teams.length - barWidth) / 2;
-    const y = height - barHeight;
-    
-    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    rect.setAttribute('class', 'data-point');
-    rect.setAttribute('x', x);
-    rect.setAttribute('y', y);
-    rect.setAttribute('width', barWidth);
-    rect.setAttribute('height', barHeight);
-    rect.setAttribute('fill', colors[i]);
-    
-    rect.addEventListener('mouseover', (e) => {
-      showTooltip(`${team}: ${speeds[i]} km/h`, e.pageX, e.pageY);
-    });
-    
-    rect.addEventListener('mouseout', hideTooltip);
-    
-    g.appendChild(rect);
-    
-    // 添加团队标签
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', x + barWidth / 2);
-    text.setAttribute('y', height + 20);
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = team;
-    g.appendChild(text);
-  });
-}
-
-// 图表2：赛季表现趋势
-function createTrendChart() {
-  const svg = document.getElementById('trend-chart');
-  svg.innerHTML = '';
-  
-  const drivers = [
-    { name: 'Driver A', color: '#e53935', points: [15, 32, 45, 52, 68, 75, 85, 92, 105, 120] },
-    { name: 'Driver B', color: '#2196f3', points: [10, 25, 38, 50, 62, 70, 78, 85, 95, 110] },
-    { name: 'Driver C', color: '#4caf50', points: [8, 20, 35, 45, 58, 65, 72, 80, 88, 95] }
-  ];
-  
-  const races = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10'];
-  
-  const margin = { top: 20, right: 30, bottom: 40, left: 60 };
-  const width = svg.clientWidth - margin.left - margin.right;
-  const height = svg.clientHeight - margin.top - margin.bottom;
-  
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', `translate(${margin.left}, ${margin.top})`);
-  svg.appendChild(g);
-  
-  // 添加网格线
-  for (let i = 0; i <= 5; i++) {
-    const y = height - (i / 5) * height;
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('class', 'grid-line');
-    line.setAttribute('x1', 0);
-    line.setAttribute('y1', y);
-    line.setAttribute('x2', width);
-    line.setAttribute('y2', y);
-    g.appendChild(line);
-  }
-  
-  // 添加坐标轴
-  const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  yAxis.setAttribute('class', 'axis');
-  yAxis.setAttribute('x1', 0);
-  yAxis.setAttribute('y1', 0);
-  yAxis.setAttribute('x2', 0);
-  yAxis.setAttribute('y2', height);
-  g.appendChild(yAxis);
-  
-  const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  xAxis.setAttribute('class', 'axis');
-  xAxis.setAttribute('x1', 0);
-  xAxis.setAttribute('y1', height);
-  xAxis.setAttribute('x2', width);
-  xAxis.setAttribute('y2', height);
-  g.appendChild(xAxis);
-  
-  // 添加Y轴标签
-  for (let i = 0; i <= 5; i++) {
-    const value = i * 25;
-    const y = height - (i / 5) * height;
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', -10);
-    text.setAttribute('y', y + 4);
-    text.setAttribute('text-anchor', 'end');
-    text.textContent = value;
-    g.appendChild(text);
-  }
-  
-  // 添加X轴标签
-  races.forEach((race, i) => {
-    const x = (i / (races.length - 1)) * width;
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', x);
-    text.setAttribute('y', height + 15);
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = race;
-    g.appendChild(text);
-  });
-  
-  // 为每位车手绘制线条
-  drivers.forEach(driver => {
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    let pathData = '';
-    
-    driver.points.forEach((point, i) => {
-      const x = (i / (driver.points.length - 1)) * width;
-      const y = height - (point / 125) * height;
-      
-      if (i === 0) {
-        pathData = `M ${x} ${y}`;
-      } else {
-        pathData += ` L ${x} ${y}`;
-      }
-      
-      // 添加数据点
-      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-      circle.setAttribute('class', 'data-point');
-      circle.setAttribute('cx', x);
-      circle.setAttribute('cy', y);
-      circle.setAttribute('r', 4);
-      circle.setAttribute('fill', driver.color);
-      circle.setAttribute('data-driver', driver.name);
-      
-      circle.addEventListener('mouseover', (e) => {
-        showTooltip(`${driver.name}<br>Race ${i+1}: ${point} points`, e.pageX, e.pageY);
-      });
-      
-      circle.addEventListener('mouseout', hideTooltip);
-      
-      g.appendChild(circle);
-    });
-    
-    path.setAttribute('d', pathData);
-    path.setAttribute('fill', 'none');
-    path.setAttribute('stroke', driver.color);
-    path.setAttribute('stroke-width', 2);
-    path.setAttribute('data-driver', driver.name);
-    g.appendChild(path);
-  });
-  
-  // 添加图例
-  const legend = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  legend.setAttribute('transform', `translate(${width - 120}, 10)`);
-  g.appendChild(legend);
-  
-  drivers.forEach((driver, i) => {
-    const legendItem = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-    legendItem.setAttribute('transform', `translate(0, ${i * 20})`);
-    legendItem.setAttribute('data-driver', driver.name);
-    legendItem.style.cursor = 'pointer';
-    
-    const rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
-    rect.setAttribute('x', 0);
-    rect.setAttribute('y', 0);
-    rect.setAttribute('width', 15);
-    rect.setAttribute('height', 15);
-    rect.setAttribute('fill', driver.color);
-    legendItem.appendChild(rect);
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('x', 20);
-    text.setAttribute('y', 12);
-    text.setAttribute('class', 'axis-label');
-    text.textContent = driver.name;
-    legendItem.appendChild(text);
-    
-    // 点击图例切换线条可见性
-    legendItem.addEventListener('click', function() {
-      const driverName = this.getAttribute('data-driver');
-      const paths = document.querySelectorAll(`[data-driver="${driverName}"]`);
-      const isVisible = paths[0].style.opacity !== '0.3';
-      
-      paths.forEach(path => {
-        path.style.opacity = isVisible ? '0.3' : '1';
-      });
-    });
-    
-    legend.appendChild(legendItem);
-  });
-}
-
-// 图表3：车队预算与成绩
-function createBubbleChart() {
-  const svg = document.getElementById('bubble-chart');
-  svg.innerHTML = '';
-  
-  const teams = [
-    { name: 'Red Bull', budget: 450, points: 120, color: '#e53935' },
-    { name: 'Mercedes', budget: 420, points: 110, color: '#2196f3' },
-    { name: 'Ferrari', budget: 400, points: 95, color: '#ff9800' },
-    { name: 'McLaren', budget: 350, points: 85, color: '#4caf50' },
-    { name: 'Alpine', budget: 320, points: 75, color: '#9c27b0' },
-    { name: 'Aston Martin', budget: 300, points: 65, color: '#ffeb3b' }
-  ];
-  
-  const margin = { top: 20, right: 30, bottom: 40, left: 60 };
-  const width = svg.clientWidth - margin.left - margin.right;
-  const height = svg.clientHeight - margin.top - margin.bottom;
-  
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', `translate(${margin.left}, ${margin.top})`);
-  svg.appendChild(g);
-  
-  // 添加网格线
-  for (let i = 0; i <= 5; i++) {
-    const x = (i / 5) * width;
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('class', 'grid-line');
-    line.setAttribute('x1', x);
-    line.setAttribute('y1', 0);
-    line.setAttribute('x2', x);
-    line.setAttribute('y2', height);
-    g.appendChild(line);
-  }
-  
-  for (let i = 0; i <= 5; i++) {
-    const y = (i / 5) * height;
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('class', 'grid-line');
-    line.setAttribute('x1', 0);
-    line.setAttribute('y1', y);
-    line.setAttribute('x2', width);
-    line.setAttribute('y2', y);
-    g.appendChild(line);
-  }
-  
-  // 添加坐标轴
-  const yAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  yAxis.setAttribute('class', 'axis');
-  yAxis.setAttribute('x1', 0);
-  yAxis.setAttribute('y1', 0);
-  yAxis.setAttribute('x2', 0);
-  yAxis.setAttribute('y2', height);
-  g.appendChild(yAxis);
-  
-  const xAxis = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-  xAxis.setAttribute('class', 'axis');
-  xAxis.setAttribute('x1', 0);
-  xAxis.setAttribute('y1', height);
-  xAxis.setAttribute('x2', width);
-  xAxis.setAttribute('y2', height);
-  g.appendChild(xAxis);
-  
-  // 添加Y轴标签
-  for (let i = 0; i <= 5; i++) {
-    const value = 50 + i * 20;
-    const y = height - (i / 5) * height;
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', -10);
-    text.setAttribute('y', y + 4);
-    text.setAttribute('text-anchor', 'end');
-    text.textContent = value;
-    g.appendChild(text);
-  }
-  
-  // 添加X轴标签
-  for (let i = 0; i <= 5; i++) {
-    const value = 250 + i * 50;
-    const x = (i / 5) * width;
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', x);
-    text.setAttribute('y', height + 15);
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = `$${value}M`;
-    g.appendChild(text);
-  }
-  
-  // 添加Y轴标题
-  const yTitle = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  yTitle.setAttribute('class', 'axis-label');
-  yTitle.setAttribute('x', -30);
-  yTitle.setAttribute('y', height / 2);
-  yTitle.setAttribute('text-anchor', 'middle');
-  yTitle.setAttribute('transform', `rotate(-90, -30, ${height / 2})`);
-  yTitle.textContent = 'Championship Points';
-  g.appendChild(yTitle);
-  
-  // 添加X轴标题
-  const xTitle = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  xTitle.setAttribute('class', 'axis-label');
-  xTitle.setAttribute('x', width / 2);
-  xTitle.setAttribute('y', height + 35);
-  xTitle.setAttribute('text-anchor', 'middle');
-  xTitle.textContent = 'Team Budget (Millions)';
-  g.appendChild(xTitle);
-  
-  // 添加气泡
-  const bubbleSize = document.getElementById('bubble-size').value;
-  
-  teams.forEach(team => {
-    const x = ((team.budget - 250) / 250) * width;
-    const y = height - ((team.points - 50) / 100) * height;
-    const r = (team.points / 20) * (bubbleSize / 5);
-    
-    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    circle.setAttribute('class', 'data-point');
-    circle.setAttribute('cx', x);
-    circle.setAttribute('cy', y);
-    circle.setAttribute('r', r);
-    circle.setAttribute('fill', team.color);
-    
-    circle.addEventListener('mouseover', (e) => {
-      showTooltip(`${team.name}<br>Budget: $${team.budget}M<br>Points: ${team.points}`, e.pageX, e.pageY);
-    });
-    
-    circle.addEventListener('mouseout', hideTooltip);
-    
-    g.appendChild(circle);
-    
-    // 添加团队名称
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', x);
-    text.setAttribute('y', y + 4);
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = team.name;
-    g.appendChild(text);
-  });
-}
-
-// 图表4：赛道难度分析
-function createRadarChart() {
-  const svg = document.getElementById('radar-chart');
-  svg.innerHTML = '';
-  
-  const tracks = {
-    monaco: { name: 'Monaco Circuit', difficulty: [9, 7, 8, 9, 6, 8], color: '#e53935' },
-    silverstone: { name: 'Silverstone', difficulty: [7, 8, 7, 6, 8, 7], color: '#2196f3' },
-    spa: { name: 'Spa-Francorchamps', difficulty: [8, 9, 8, 7, 9, 8], color: '#4caf50' },
-    suzuka: { name: 'Suzuka', difficulty: [8, 8, 9, 8, 7, 9], color: '#ff9800' }
-  };
-  
-  const categories = ['Overtaking', 'Technical', 'Tire Wear', 'Braking', 'Aero Efficiency', 'Physical Demand'];
-  
-  const margin = { top: 20, right: 20, bottom: 20, left: 20 };
-  const width = svg.clientWidth - margin.left - margin.right;
-  const height = svg.clientHeight - margin.top - margin.bottom;
-  const radius = Math.min(width, height) / 2 - 40;
-  
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', `translate(${width / 2 + margin.left}, ${height / 2 + margin.top})`);
-  svg.appendChild(g);
-  
-  // 添加网格圆环
-  for (let i = 1; i <= 5; i++) {
-    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    circle.setAttribute('cx', 0);
-    circle.setAttribute('cy', 0);
-    circle.setAttribute('r', radius * (i / 5));
-    circle.setAttribute('fill', 'none');
-    circle.setAttribute('stroke', '#333');
-    circle.setAttribute('stroke-width', 1);
-    g.appendChild(circle);
-    
-    // 添加刻度标签
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', 0);
-    text.setAttribute('y', -radius * (i / 5) - 5);
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = i * 2;
-    g.appendChild(text);
-  }
-  
-  // 添加分类轴
-  categories.forEach((category, i) => {
-    const angle = (i / categories.length) * 2 * Math.PI;
-    const x1 = 0;
-    const y1 = 0;
-    const x2 = radius * Math.sin(angle);
-    const y2 = -radius * Math.cos(angle);
-    
-    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    line.setAttribute('class', 'axis');
-    line.setAttribute('x1', x1);
-    line.setAttribute('y1', y1);
-    line.setAttribute('x2', x2);
-    line.setAttribute('y2', y2);
-    g.appendChild(line);
-    
-    // 添加分类标签
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', (radius + 20) * Math.sin(angle));
-    text.setAttribute('y', -(radius + 20) * Math.cos(angle));
-    text.setAttribute('text-anchor', 'middle');
-    text.textContent = category;
-    g.appendChild(text);
-  });
-  
-  // 绘制当前选定赛道的雷达图
-  const trackSelector = document.getElementById('track-selector');
-  const currentTrack = tracks[trackSelector.value];
-  
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  let pathData = '';
-  
-  currentTrack.difficulty.forEach((value, i) => {
-    const angle = (i / categories.length) * 2 * Math.PI;
-    const r = (value / 10) * radius;
-    const x = r * Math.sin(angle);
-    const y = -r * Math.cos(angle);
-    
-    if (i === 0) {
-      pathData = `M ${x} ${y}`;
-    } else {
-      pathData += ` L ${x} ${y}`;
-    }
-    
-    // 添加数据点
-    const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    circle.setAttribute('class', 'data-point');
-    circle.setAttribute('cx', x);
-    circle.setAttribute('cy', y);
-    circle.setAttribute('r', 4);
-    circle.setAttribute('fill', currentTrack.color);
-    
-    circle.addEventListener('mouseover', (e) => {
-      showTooltip(`${categories[i]}: ${value}/10`, e.pageX, e.pageY);
-    });
-    
-    circle.addEventListener('mouseout', hideTooltip);
-    
-    g.appendChild(circle);
-  });
-  
-  pathData += ' Z';
-  path.setAttribute('d', pathData);
-  path.setAttribute('fill', currentTrack.color);
-  path.setAttribute('fill-opacity', '0.3');
-  path.setAttribute('stroke', currentTrack.color);
-  path.setAttribute('stroke-width', 2);
-  g.appendChild(path);
-  
-  // 添加赛道名称
-  const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  title.setAttribute('class', 'axis-label');
-  title.setAttribute('x', 0);
-  title.setAttribute('y', -radius - 50);
-  title.setAttribute('text-anchor', 'middle');
-  title.setAttribute('font-weight', 'bold');
-  title.textContent = currentTrack.name;
-  g.appendChild(title);
-}
-
-// 图表5：轮胎策略分析
-function createPieChart() {
-  const svg = document.getElementById('pie-chart');
-  svg.innerHTML = '';
-  
-  const strategies = [
-    { type: 'Soft', count: 12, color: '#e53935' },
-    { type: 'Medium', count: 8, color: '#ff9800' },
-    { type: 'Hard', count: 5, color: '#2196f3' }
-  ];
-  
-  const total = strategies.reduce((sum, strategy) => sum + strategy.count, 0);
-  
-  const margin = { top: 20, right: 20, bottom: 20, left: 20 };
-  const width = svg.clientWidth - margin.left - margin.right;
-  const height = svg.clientHeight - margin.top - margin.bottom;
-  const radius = Math.min(width, height) / 2 - 30;
-  
-  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-  g.setAttribute('transform', `translate(${width / 2 + margin.left}, ${height / 2 + margin.top})`);
-  svg.appendChild(g);
-  
-  let startAngle = 0;
-  
-  strategies.forEach(strategy => {
-    const sliceAngle = (strategy.count / total) * 2 * Math.PI;
-    const endAngle = startAngle + sliceAngle;
-    
-    // 计算弧线路径
-    const x1 = radius * Math.sin(startAngle);
-    const y1 = -radius * Math.cos(startAngle);
-    const x2 = radius * Math.sin(endAngle);
-    const y2 = -radius * Math.cos(endAngle);
-    
-    const largeArcFlag = sliceAngle > Math.PI ? 1 : 0;
-    
-    const pathData = `M 0 0 L ${x1} ${y1} A ${radius} ${radius} 0 ${largeArcFlag} 1 ${x2} ${y2} Z`;
-    
-    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-    path.setAttribute('d', pathData);
-    path.setAttribute('fill', strategy.color);
-    path.setAttribute('class', 'data-point');
-    path.setAttribute('data-type', strategy.type);
-    
-    path.addEventListener('mouseover', (e) => {
-      const percentage = ((strategy.count / total) * 100).toFixed(1);
-      showTooltip(`${strategy.type} tires<br>${strategy.count} teams (${percentage}%)`, e.pageX, e.pageY);
-      path.style.filter = 'brightness(1.2)';
-    });
-    
-    path.addEventListener('mouseout', () => {
-      hideTooltip();
-      path.style.filter = 'brightness(1)';
-    });
-    
-    path.addEventListener('click', () => {
-      // 重置所有扇区
-      document.querySelectorAll('.data-point[data-type]').forEach(p => {
-        p.style.stroke = 'none';
-        p.style.strokeWidth = '0';
-      });
-      
-      // 高亮选中的扇区
-      path.style.stroke = '#fff';
-      path.style.strokeWidth = '3';
-    });
-    
-    g.appendChild(path);
-    
-    // 添加标签
-    const labelAngle = startAngle + sliceAngle / 2;
-    const labelRadius = radius * 0.7;
-    const x = labelRadius * Math.sin(labelAngle);
-    const y = -labelRadius * Math.cos(labelAngle);
-    
-    const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    text.setAttribute('class', 'axis-label');
-    text.setAttribute('x', x);
-    text.setAttribute('y', y);
-    text.setAttribute('text-anchor', 'middle');
-    text.setAttribute('fill', '#fff');
-    text.textContent = strategy.type;
-    g.appendChild(text);
-    
-    startAngle = endAngle;
-  });
-  
-  // 添加中心标题
-  const title = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-  title.setAttribute('class', 'axis-label');
-  title.setAttribute('x', 0);
-  title.setAttribute('y', 0);
-  title.setAttribute('text-anchor', 'middle');
-  title.setAttribute('dy', '0.35em');
-  title.textContent = 'Tire Strategy';
-  g.appendChild(title);
-}
-
-// 初始化所有图表
-function initCharts() {
-  createSpeedChart();
-  createTrendChart();
-  createBubbleChart();
-  createRadarChart();
-  createPieChart();
-}
-
-// 页面加载完成后初始化图表
-document.addEventListener('DOMContentLoaded', function() {
-  initCharts();
-  
-  // 为速度图表添加交互功能
-  document.getElementById('reset-speed').addEventListener('click', createSpeedChart);
-  document.getElementById('sort-speed').addEventListener('click', function() {
-    // 这里可以添加排序逻辑
-    alert('Sorting functionality would be implemented here');
-  });
-  
-  // 为趋势图表添加交互功能
-  document.getElementById('show-all').addEventListener('click', function() {
-    document.querySelectorAll('[data-driver]').forEach(el => {
-      el.style.opacity = '1';
-    });
-  });
-  
-  document.getElementById('hide-all').addEventListener('click', function() {
-    document.querySelectorAll('[data-driver]').forEach(el => {
-      el.style.opacity = '0.3';
-    });
-  });
-  
-  // 为气泡图表添加交互功能
-  document.getElementById('bubble-size').addEventListener('input', function() {
-    document.getElementById('bubble-size-value').textContent = this.value;
-    createBubbleChart();
-  });
-  
-  // 为雷达图表添加交互功能
-  document.getElementById('track-selector').addEventListener('change', createRadarChart);
-  
-  // 为饼图添加交互功能
-  document.getElementById('highlight-soft').addEventListener('click', function() {
-    highlightPieSegment('Soft');
-  });
-  
-  document.getElementById('highlight-medium').addEventListener('click', function() {
-    highlightPieSegment('Medium');
-  });
-  
-  document.getElementById('highlight-hard').addEventListener('click', function() {
-    highlightPieSegment('Hard');
-  });
-  
-  function highlightPieSegment(type) {
-    // 重置所有扇区
-    document.querySelectorAll('.data-point[data-type]').forEach(p => {
-      p.style.stroke = 'none';
-      p.style.strokeWidth = '0';
-    });
-    
-    // 高亮选中的扇区
-    const segment = document.querySelector(`.data-point[data-type="${type}"]`);
-    if (segment) {
-      segment.style.stroke = '#fff';
-      segment.style.strokeWidth = '3';
-    }
-  }
-  
-  // 窗口调整大小时重新绘制图表
-  window.addEventListener('resize', initCharts);
-});
 </script>
+
+<!-- ============ SVG 3 ============ -->
+<section id="svg3">
+  <h2>SVG 3</h2>
+  <div class="svg3-block">
+
+    <svg width="614" height="675" viewBox="0 0 614 675"
+         xmlns="http://www.w3.org/2000/svg">
+      <g stroke="#7a83c9" stroke-width="3"
+         fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+        <!-- Chair -->
+        <path d="M90 415 L520 385" />
+        <path d="M60 400 L490 370" />
+        <path d="M90 415 L90 615" />
+        <path d="M60 400 L60 600" />
+        <path d="M520 385 L520 585" />
+        <path d="M490 370 L490 570" />
+        <path d="M90 615 L520 585" />
+        <path d="M60 600 L90 615" />
+        <path d="M60 400 L90 415" />
+        <path d="M490 370 L520 385" />
+
+        <!-- Head -->
+        <path d="M260 90 L455 90 L455 260 L260 260 Z" />
+        <path d="M260 90 L215 105 L215 275 L260 260 Z" />
+        <path d="M215 105 L260 90 L455 90 L410 105 Z" />
+
+        <!-- Face -->
+        <rect x="285" y="115" width="145" height="125" rx="4" />
+        <line x1="305" y1="160" x2="330" y2="160" />
+        <line x1="360" y1="160" x2="385" y2="160" />
+        <line x1="320" y1="190" x2="370" y2="190" />
+
+        <!-- Body -->
+        <path d="M355 260 Q345 285 345 305" />
+        <path d="M345 260 L345 360" />
+
+        <!-- MOVING writing arm -->
+        <g id="arm_write">
+          <path d="M345 295 Q315 330 340 360" />
+          <circle cx="355" cy="380" r="22" />
+          <path d="M360 350 L395 295" />
+          <polygon points="395,295 405,292 402,304" />
+        </g>
+
+        <!-- Static support arm -->
+        <path d="M348 305 Q390 330 430 340" />
+        <path d="M425 338 Q442 330 452 340 Q447 355 432 355 Z" />
+
+        <!-- Paper -->
+        <path d="M452 340
+                 L505 325
+                 Q550 335 590 360
+                 L535 375
+                 Q490 365 452 340 Z" />
+        <path d="M475 333 Q500 346 520 355" />
+        <path d="M488 328 Q512 341 535 352" />
+
+        <!-- Legs -->
+        <path d="M345 360 Q340 380 343 400" />
+        <path d="M343 400 Q320 470 330 540" />
+        <path d="M365 400 Q385 470 380 540" />
+
+        <!-- Feet -->
+        <path d="M328 540 Q318 555 323 575 Q340 575 350 560 Q338 545 328 540 Z" />
+        <path d="M378 540 Q368 555 373 575 Q390 575 400 560 Q388 545 378 540 Z" />
+      </g>
+    </svg>
+
+    <button onclick="toggleSteps3()">📌 Training Record</button>
+
+    <div id="svg3-steps">
+    <b>How I Was Trained to Produce the Animated Code</b><br><br>
+    1. User provided a reference drawing and asked for SVG reconstruction.<br>
+    2. SVG was corrected repeatedly until proportions matched the original sketch.<br>
+    3. User requested animation, but only on the writing hand.<br>
+    4. Extra arm line was detected and removed to avoid “three arms”.<br>
+    5. Animation pivot was fixed at the shoulder to simulate real writing motion.<br>
+    6. A final clean working version was delivered.<br>
+    7. User requested a compact English training summary shown via orange button.<br>
+    8. Both the animated figure and the summary were merged into one page.<br>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function toggleSteps3(){
+  const box = document.getElementById("svg3-steps");
+  box.style.display = (box.style.display==="none" || box.style.display==="") ? "block" : "none";
+}
+</script>
+
+<!-- ============ SVG 4 ============ -->
+<section id="svg4">
+  <h2>SVG 4</h2>
+  <div class="svg4-block">
+
+<svg width="760" height="500" viewBox="0 0 760 500">
+<g stroke="#e6e6e6" stroke-width="1">
+<line x1="100" y1="440" x2="100" y2="60"/><line x1="160" y1="440" x2="160" y2="60"/><line x1="220" y1="440" x2="220" y2="60"/>
+<line x1="280" y1="440" x2="280" y2="60"/><line x1="340" y1="440" x2="340" y2="60"/><line x1="400" y1="440" x2="400" y2="60"/>
+<line x1="460" y1="440" x2="460" y2="60"/><line x1="520" y1="440" x2="520" y2="60"/><line x1="580" y1="440" x2="580" y2="60"/><line x1="640" y1="440" x2="640" y2="60"/>
+<line x1="100" y1="440" x2="640" y2="440"/><line x1="100" y1="380" x2="640" y2="380"/><line x1="100" y1="320" x2="640" y2="320"/>
+<line x1="100" y1="260" x2="640" y2="260"/><line x1="100" y1="200" x2="640" y2="200"/><line x1="100" y1="140" x2="640" y2="140"/><line x1="100" y1="80" x2="640" y2="80"/>
+</g>
+
+<path class="shade" fill="gray"
+d="M280,440 L280,345 290,330 300,300 310,260 320,220 330,205 340,200 350,205
+360,225 370,260 380,300 390,340 400,370 400,440 Z"/>
+
+<path stroke="#e7b22b"
+d="M100,438 L120,435 L140,430 L160,420 L180,400 L200,370 L220,330 L240,285 L260,240 L280,200
+300,170 320,150 340,140 360,145 380,165 400,200 420,245 440,300 460,350 480,390
+500,418 520,432 540,438 560,439 580,439 600,440"/>
+
+<path stroke="#1d7b94"
+d="M100,440 L120,439 L140,437 L160,432 L180,420 L200,400 L220,370 L240,330 L260,285 L280,245
+300,210 320,185 340,175 360,180 380,200 400,240 420,290 440,340 460,378
+480,405 500,425 520,435 540,438 560,439 580,439 600,439"/>
+
+<line class="vline" stroke="#666" stroke-width="2" x1="280" y1="440" x2="280" y2="60"/>
+<line class="vline" stroke="#666" stroke-width="2" x1="400" y1="440" x2="400" y2="60"/>
+
+<line x1="100" y1="440" x2="660" y2="440" stroke="black" stroke-width="2"/>
+<polygon points="660,440 651,434 651,446" fill="black"/>
+<line x1="100" y1="440" x2="100" y2="40" stroke="black" stroke-width="2"/>
+<polygon points="100,40 94,52 106,52" fill="black"/>
+
+<rect x="430" y="95" width="18" height="3" fill="#e7b22b"/><text x="455" y="100" font-size="15">Yellow: p(x,y=0)·v(x)</text>
+<rect x="430" y="125" width="18" height="3" fill="#1d7b94"/><text x="455" y="130" font-size="15">Blue: p(x,y=1)·v(x)</text>
+</svg>
+
+<button class="btn" onclick="toggleSvg4()">Click to View Training Steps</button>
+
+<div id="svg4-logBox">
+<ol>
+<li>Show an image and request an HTML replica.</li>
+<li>Correct curves, colors, axes until visually identical.</li>
+<li>Ask to add animation that draws the graph progressively.</li>
+<li>Specify stroke-dash animation, fading shaded area, dashed lines.</li>
+<li>Require pure HTML+CSS+SVG, no external libraries.</li>
+<li>Request a concise English summary wrapped inside a button.</li>
+<li>Ask to merge final animation and summary into one single page.</li>
+</ol>
+</div>
+
+  </div>
+</section>
+
+<script>
+function toggleSvg4(){
+  let box=document.getElementById("svg4-logBox");
+  box.style.display = (box.style.display==="none"||box.style.display==="") ? "block" : "none";
+}
+</script>
+
+<!-- ============ SVG 5 ============ -->
+<section id="svg5">
+  <h2>SVG 5</h2>
+  <div class="svg5-block">
+
+<h1>three-primary colours</h1>
+
+<svg id="scene" viewBox="0 0 900 520">
+
+<defs>
+<radialGradient id="bigGrad" cx="50%" cy="30%" r="70%">
+<stop offset="0%" stop-color="#3b3320"/>
+<stop offset="100%" stop-color="#1e1a11"/>
+</radialGradient>
+
+<radialGradient id="redGrad" cx="30%" cy="30%" r="70%">
+<stop offset="0%" stop-color="#ff9e9e"/>
+<stop offset="60%" stop-color="#ff5050"/>
+<stop offset="100%" stop-color="#d40000"/>
+</radialGradient>
+
+<radialGradient id="greenGrad" cx="30%" cy="30%" r="70%">
+<stop offset="0%" stop-color="#c5ff9e"/>
+<stop offset="60%" stop-color="#59ff59"/>
+<stop offset="100%" stop-color="#00b800"/>
+</radialGradient>
+
+<radialGradient id="blueGrad" cx="30%" cy="30%" r="70%">
+<stop offset="0%" stop-color="#9ec5ff"/>
+<stop offset="60%" stop-color="#3b7dff"/>
+<stop offset="100%" stop-color="#0037d4"/>
+</radialGradient>
+</defs>
+
+<circle id="bigCircle" cx="450" cy="270" r="130" fill="url(#bigGrad)" />
+
+<line id="lineR" x1="450" y1="270" x2="720" y2="230" stroke="#ff6e6e" stroke-width="3" stroke-dasharray="7 7"/>
+<line id="lineG" x1="450" y1="270" x2="230" y2="360" stroke="#66ff88" stroke-width="3" stroke-dasharray="7 7"/>
+<line id="lineB" x1="450" y1="270" x2="230" y2="130" stroke="#6ba0ff" stroke-width="3" stroke-dasharray="7 7"/>
+
+<g class="node" id="nodeR" data-r="255" data-g="0" data-b="0">
+<circle id="redCircle" cx="720" cy="230" r="70" fill="url(#redGrad)" stroke="#ff4d4d" stroke-width="4"/>
+<circle class="handle" cx="720" cy="230" r="13" fill="#fff" stroke="#c0c0c0" stroke-width="2"/>
+</g>
+
+<g class="node" id="nodeG" data-r="0" data-g="255" data-b="0">
+<circle id="greenCircle" cx="230" cy="360" r="70" fill="url(#greenGrad)" stroke="#4eff6b" stroke-width="4"/>
+<circle class="handle" cx="230" cy="360" r="13" fill="#fff" stroke="#c0c0c0" stroke-width="2"/>
+</g>
+
+<g class="node" id="nodeB" data-r="0" data-g="0" data-b="255">
+<circle id="blueCircle" cx="230" cy="130" r="70" fill="url(#blueGrad)" stroke="#4d6eff" stroke-width="4"/>
+<circle class="handle" cx="230" cy="130" r="13" fill="#fff" stroke="#c0c0c0" stroke-width="2"/>
+</g>
+
+</svg>
+
+<button id="svg5-toggleBtn" class="btn" onclick="toggleSteps5()">SHOW PROCESS</button>
+
+<div id="svg5-steps">
+<b>Training Steps</b><br><br>
+1️⃣ First, I asked for three RGB circles connected to a center circle.<br>
+2️⃣ Then I required dashed center-to-center connection lines.<br>
+3️⃣ I insisted that all small circles must be draggable.<br>
+4️⃣ I requested real RGB distance-based color mixing logic.<br>
+5️⃣ I refined gradients, shadows, and type to match the reference image.<br>
+6️⃣ Final result: A fully interactive RGB blending animation.
+</div>
+
+  </div>
+</section>
+
+<script>
+const svg=document.getElementById("scene");
+const big=document.getElementById("bigCircle");
+const BX=450,BY=270;
+const nodes=[
+{id:"nodeR",cir:"redCircle",line:"lineR"},
+{id:"nodeG",cir:"greenCircle",line:"lineG"},
+{id:"nodeB",cir:"blueCircle",line:"lineB"}
+];
+let drag=null,offX=0,offY=0,pid=null;
+function pt(e){const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse());}
+svg.addEventListener("pointerdown",e=>{
+let g=e.target.closest(".node");if(!g)return;
+drag=nodes.find(n=>n.id===g.id);
+let p=pt(e),
+cx=parseFloat(document.getElementById(drag.cir).getAttribute("cx")),
+cy=parseFloat(document.getElementById(drag.cir).getAttribute("cy"));
+offX=p.x-cx;offY=p.y-cy;pid=e.pointerId;svg.setPointerCapture(pid);
+});
+svg.addEventListener("pointermove",e=>{
+if(!drag)return;
+let p=pt(e),x=p.x-offX,y=p.y-offY, c=document.getElementById(drag.cir);
+c.setAttribute("cx",x);c.setAttribute("cy",y);
+document.getElementById(drag.line).setAttribute("x2",x);
+document.getElementById(drag.line).setAttribute("y2",y);
+mix();
+});
+svg.addEventListener("pointerup",()=>{drag=null});
+function mix(){
+let R=0,G=0,B=0,MAX=380;
+nodes.forEach(n=>{
+let c=document.getElementById(n.cir),
+cx=parseFloat(c.getAttribute("cx")),cy=parseFloat(c.getAttribute("cy")),
+d=Math.hypot(cx-BX,cy-BY),f=Math.max(0,1-d/MAX),
+r=n.id==="nodeR"?255:0,g=n.id==="nodeG"?255:0,b=n.id==="nodeB"?255:0;
+R+=r*f;G+=g*f;B+=b*f;
+});
+big.setAttribute("fill",`rgb(${R|0},${G|0},${B|0})`);
+}
+function toggleSteps5(){
+const box=document.getElementById("svg5-steps");
+const btn=document.getElementById("svg5-toggleBtn");
+if(box.style.display==="none" || box.style.display===""){
+box.style.display="block";btn.textContent="HIDE PROCESS";
+}else{
+box.style.display="none";btn.textContent="SHOW PROCESS";
+}}
+</script>
+
 </body>
 </html>
